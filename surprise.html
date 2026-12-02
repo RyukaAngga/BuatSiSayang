@@ -7,42 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Italianno&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="surprise.css">
+  <link rel="stylesheet" href="style.css?v=20261202">
+  <link rel="stylesheet" href="surprise.css?v=20261202">
 </head>
 <body class="surprise-body">
-
-  <!-- PUSH NOTIFICATION WHATSAPP MELAYANG DI PALING ATAS HALAMAN -->
-  <a href="https://wa.me/6285136447545?text=makasii%20sayangg%20love%20u"
-     target="_blank"
-     rel="noopener noreferrer"
-     class="wa-notification-card wa-top-banner"
-     id="waNotificationCard"
-     aria-label="Kirim pesan WhatsApp ke Ryuka Angga">
-    
-    <div class="wa-notif-header">
-      <div class="wa-app-badge">
-        <svg viewBox="0 0 24 24" class="wa-icon-svg" fill="#25D366" width="16" height="16">
-          <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/>
-        </svg>
-        <span>WhatsApp • sekarang</span>
-      </div>
-      <span class="wa-tap-hint">tap to send ↗</span>
-    </div>
-
-    <div class="wa-notif-body">
-      <div class="wa-avatar">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="#d32032">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-        </svg>
-      </div>
-      <div class="wa-message-content">
-        <p class="wa-sender">Sayang</p>
-        <p class="wa-text">makasii sayangg love u</p>
-      </div>
-    </div>
-
-  </a>
   
   <main class="scrapbook-container surprise-container" id="surpriseApp">
 
@@ -187,7 +155,8 @@
                 <p class="letter-para" data-type="Semoga kamu selalu sehat, bahagia, dimudahkan segala langkahnya, dan senyum manismu itu tidak pernah pudar. Aku selalu ada buat kamu."></p>
                 <p class="letter-closing" data-type="I love you today, tomorrow, and forever."></p>
                 <div class="letter-signature">
-                  <span class="sig-name" data-type="- Ryuka Angga"></span>
+                  <img src="assets/stickers/ttd.png" alt="Tanda Tangan Fachri Angga" class="letter-ttd-img" id="letterTtdImg">
+                  <span class="sig-name" data-type="- Fachri Angga"></span>
                 </div>
               </div>
 
@@ -325,6 +294,38 @@
 
       <!-- STEP 3: JIKA PILIH [ ✓ ] (SELEBRASI HADIAH DI ATAS white-paper.webp) -->
       <div class="quiz-step" id="quizStepCelebration">
+
+        <!-- PUSH NOTIFICATION WHATSAPP DI PALING ATAS HALAMAN (100% STABIL LOCAL & VERCEL) -->
+        <a href="https://wa.me/6285136447545?text=makasii%20sayangg%20love%20u"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="wa-notification-card wa-top-banner"
+           id="waNotificationCard"
+           aria-label="Kirim pesan WhatsApp ke Fachri Angga">
+          
+          <div class="wa-notif-header">
+            <div class="wa-app-badge">
+              <svg viewBox="0 0 24 24" class="wa-icon-svg" fill="#25D366" width="16" height="16">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/>
+              </svg>
+              <span>WhatsApp • sekarang</span>
+            </div>
+            <span class="wa-tap-hint">tap to send ↗</span>
+          </div>
+
+          <div class="wa-notif-body">
+            <div class="wa-avatar">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#d32032">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+            <div class="wa-message-content">
+              <p class="wa-sender">Sayang</p>
+              <p class="wa-text">makasii sayangg love u</p>
+            </div>
+          </div>
+
+        </a>
         
         <!-- Hati & Sparkles Melayang Animasi Vector -->
         <div class="floating-hearts-container" id="heartsContainer" aria-hidden="true"></div>
@@ -366,6 +367,6 @@
 
   <!-- Anime.js CDN untuk Animasi Halus & Enteng -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-  <script src="surprise.js"></script>
+  <script src="surprise.js?v=20261202"></script>
 </body>
 </html>

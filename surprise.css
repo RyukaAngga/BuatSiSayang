@@ -639,15 +639,33 @@
 
 .letter-signature {
   display: flex;
-  justify-content: flex-end;
-  padding-right: 48px;
-  padding-bottom: 6px;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 52px;
+  padding-bottom: 4px;
   margin-top: auto;
+}
+
+.letter-ttd-img {
+  width: 88px;
+  height: auto;
+  display: block;
+  margin-bottom: -10px;
+  margin-right: -4px;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+
+.letter-ttd-img.visible {
+  opacity: 0.92;
+  transform: scale(1);
 }
 
 .sig-name {
   font-family: var(--font-handwriting, 'Caveat', cursive);
-  font-size: 1.22rem;
+  font-size: 1.18rem;
   font-weight: 700;
   color: #8b1820;
 }
@@ -1158,16 +1176,30 @@
 }
 
 /* ==========================================================================
-   PUSH NOTIFICATION WHATSAPP MELAYANG DI PALING ATAS HALAMAN
-   Pure CSS Spring Transition — 100% Stabil di Local & Vercel Online
+   PUSH NOTIFICATION WHATSAPP DI PALING ATAS HALAMAN (#quizStepCelebration)
+   Pure CSS Keyframe Animation — 100% Stabil di Local, Iframe, & Vercel Online
    ========================================================================== */
+@keyframes waPushDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-95px) scale(0.96);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .wa-notification-card.wa-top-banner {
-  position: fixed;
+  position: absolute;
   top: 14px;
-  left: 0;
-  right: 0;
+  left: 14px;
+  right: 14px;
   margin: 0 auto;
-  width: calc(100% - 28px);
   max-width: 440px;
   background: #ffffff;
   border-radius: 16px;
@@ -1179,28 +1211,9 @@
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.08);
   cursor: pointer;
   z-index: 9999;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, -140px, 0);
-  pointer-events: none;
-  will-change: transform, opacity;
-  transition:
-    transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1),
-    opacity 0.32s ease,
-    visibility 0s linear 0.65s,
-    box-shadow 0.25s ease;
-}
-
-.wa-notification-card.wa-top-banner.visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translate3d(0, 0, 0);
   pointer-events: auto;
-  transition:
-    transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1),
-    opacity 0.28s ease,
-    visibility 0s linear 0s,
-    box-shadow 0.25s ease;
+  animation: waPushDrop 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
 }
 
 .wa-notification-card.wa-top-banner:hover {

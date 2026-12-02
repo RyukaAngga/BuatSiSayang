@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Italianno&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="style.css?v=20261202">
+  <link rel="stylesheet" href="story.css?v=20261202">
 </head>
 <body class="story-body">
 
@@ -72,27 +72,12 @@
         <p class="cake-sub" id="cakeSub">pejamkan mata sebentar, simpan doa paling baik kamuu, lalu tiup lilinnya</p>
       </div>
 
-      <!-- Kue Ulang Tahun Asli (cakehbd.webp) + Api Multi-Layer Coded Tepat di Ujung Lilin -->
+      <!-- Kue Ulang Tahun Asli (cakehbd.webp) + Canvas Api Realistis & Asap 7 Detik -->
       <div class="cake-stage" id="cakeStage">
         <img src="assets/stickers/cakehbd.webp" alt="Kue Ulang Tahun" class="cake-img">
 
-        <!-- Api Lilin Multi-Layer + Bara Sumbu + Asap Halus (Tepat di left: 33.5%, top: 19.4%) -->
-        <div class="candle-flame-anchor" id="candleFlameAnchor" aria-hidden="true">
-          <div class="flame-halo"></div>
-          <div class="flame-body">
-            <div class="flame-outer"></div>
-            <div class="flame-mid"></div>
-            <div class="flame-inner"></div>
-          </div>
-          <div class="wick-ember"></div>
-          <div class="smoke-plume">
-            <span class="smoke-wisp w1"></span>
-            <span class="smoke-wisp w2"></span>
-            <span class="smoke-wisp w3"></span>
-            <span class="smoke-wisp w4"></span>
-            <span class="smoke-wisp w5"></span>
-          </div>
-        </div>
+        <!-- Canvas Fisika Api Hidup Multi-Layer & Kepulan Asap 7 Detik (Tepat di x=33.5%, y=19.4%) -->
+        <canvas id="candleFxCanvas" class="candle-fx-canvas" width="220" height="320" aria-hidden="true"></canvas>
       </div>
 
       <!-- Aksi Tiup Lilin (Text Links Bersih, Tanpa Button Kotak) -->
@@ -153,7 +138,7 @@
           </div>
 
           <div class="ascii-canvas-wrap">
-            <canvas id="asciiFlowerCanvas" width="468" height="594"></canvas>
+            <canvas id="asciiFlowerCanvas" width="592" height="744"></canvas>
           </div>
 
           <div class="ascii-terminal-footer">
@@ -170,6 +155,6 @@
 
   </main>
 
-  <script src="story.js"></script>
+  <script src="story.js?v=20261202"></script>
 </body>
 </html>

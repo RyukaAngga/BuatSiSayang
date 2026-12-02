@@ -69,11 +69,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ------------------------------------------------------------------------
-  // 2. AUDIO LENGKAP: PERSISTENT GLOBAL AUDIO + SOUND EFFECT YIPPIE (1X PLAY)
+  // 2. AUDIO LENGKAP: PERSISTENT GLOBAL AUDIO + SOUND EFFECT YIPPIE (AMAN DI FILE://)
   // ------------------------------------------------------------------------
-  const sharedAudio = (window.parent && window.parent !== window && window.parent.BirthdayAudio)
-    ? window.parent.BirthdayAudio
-    : null;
+  function getSharedAudio() {
+    try {
+      if (window.parent && window.parent !== window && window.parent.BirthdayAudio) {
+        return window.parent.BirthdayAudio;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  const sharedAudio = getSharedAudio();
   const surpriseAudio = document.getElementById('surpriseAudio');
   const yippieAudio = document.getElementById('yippieAudio');
   const musicToggleBtn = document.getElementById('musicToggleBtn');
@@ -185,35 +192,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ------------------------------------------------------------------------
-  // 3. NOTIFIKASI WHATSAPP MELAYANG DI PALING ATAS HALAMAN (PURE CSS STABIL)
+  // 3. NOTIFIKASI WHATSAPP DI ATAS HALAMAN (PURE CSS KEYFRAME OTOMATIS SAAT ACTIVE)
   // ------------------------------------------------------------------------
   const waNotificationCard = document.getElementById('waNotificationCard');
-  let waShowTimer = null;
 
   function showWaTopBanner() {
     if (!waNotificationCard) return;
-    if (waShowTimer) clearTimeout(waShowTimer);
-
-    // Pastikan tidak ada inline transform/opacity sisa
-    waNotificationCard.style.removeProperty('transform');
-    waNotificationCard.style.removeProperty('opacity');
-    waNotificationCard.classList.remove('visible');
-
-    // Muncul setelah 420ms layaknya push notification WhatsApp masuk
-    waShowTimer = setTimeout(() => {
-      requestAnimationFrame(() => {
-        waNotificationCard.classList.add('visible');
-      });
-    }, 420);
+    // Restart pure CSS keyframe animation cleanly every time celebration opens
+    waNotificationCard.style.animation = 'none';
+    void waNotificationCard.offsetWidth;
+    waNotificationCard.style.animation = '';
   }
 
   function hideWaTopBanner() {
-    if (!waNotificationCard) return;
-    if (waShowTimer) {
-      clearTimeout(waShowTimer);
-      waShowTimer = null;
-    }
-    waNotificationCard.classList.remove('visible');
+    // Otomatis tersembunyi karena berada di dalam #quizStepCelebration
   }
 
   // ------------------------------------------------------------------------
@@ -294,6 +286,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const letterOpenCursive = document.getElementById('letterOpenCursive');
   const letterWrittenContent = document.getElementById('letterWrittenContent');
   const letterNextLink = document.getElementById('letterNextLink');
+  const letterTtdImg = document.getElementById('letterTtdImg');
   let typewriterTimers = [];
 
   function clearTypewriter() {
@@ -305,6 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!letterWrittenContent) return;
     clearTypewriter();
     if (letterNextLink) letterNextLink.classList.remove('ready');
+    if (letterTtdImg) letterTtdImg.classList.remove('visible');
 
     const textTargets = Array.from(letterWrittenContent.querySelectorAll('[data-type]'));
     textTargets.forEach(el => {
@@ -314,8 +308,14 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentDelay = 500;
     const charInterval = 28;
 
-    textTargets.forEach(el => {
+    textTargets.forEach((el, idx) => {
       const fullText = el.getAttribute('data-type') || '';
+      if (idx === textTargets.length - 1 && letterTtdImg) {
+        const ttdTimer = setTimeout(() => {
+          letterTtdImg.classList.add('visible');
+        }, Math.max(400, currentDelay - 150));
+        typewriterTimers.push(ttdTimer);
+      }
       for (let i = 0; i < fullText.length; i++) {
         const char = fullText[i];
         const timerId = setTimeout(() => {
@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
       currentDelay += 160;
     });
 
-    // Munculkan text link "Next →" setelah surat dibuka (begitu sebagian/seluruh teks mulai selesai)
+    // Munculkan text link "Next →" setelah surat dibuka
     if (letterNextLink) {
       const showNextTimer = setTimeout(() => {
         letterNextLink.classList.add('ready');
@@ -345,6 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function resetLetterState() {
     clearTypewriter();
     if (letterNextLink) letterNextLink.classList.remove('ready');
+    if (letterTtdImg) letterTtdImg.classList.remove('visible');
     if (letterOpenedView) letterOpenedView.classList.remove('active');
     if (letterClosedView) letterClosedView.classList.add('active');
     if (letterWrittenContent) {
@@ -389,7 +390,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeStep) {
       activeStep.classList.add('active');
 
-      if (typeof anime !== 'undefined') {
+      if (typeof anime !== 'undefined' && stepId !== 'quizStepCelebration') {
         anime({
           targets: activeStep,
           opacity: [0, 1],

@@ -2,10 +2,17 @@
 // SCRAPBOOK INTERACTION SCRIPT (Terhubung ke Persistent Audio Shell)
 // ==========================================================================
 
+function getSharedAudio() {
+  try {
+    if (window.parent && window.parent !== window && window.parent.BirthdayAudio) {
+      return window.parent.BirthdayAudio;
+    }
+  } catch (_) {}
+  return null;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  const sharedAudio = (window.parent && window.parent !== window && window.parent.BirthdayAudio)
-    ? window.parent.BirthdayAudio
-    : null;
+  const sharedAudio = getSharedAudio();
 
   // 1. Interaksi Tombol Amplop (Hero Section) Menuju surprise.html
   const envelopeBtn = document.getElementById('envelopeBtn');

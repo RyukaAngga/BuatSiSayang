@@ -1,6 +1,6 @@
 // ==========================================================================
 // STORY.JS — 4 Halaman Lanjutan:
-// 1. Safe Persistent Audio Sync (file:// & Vercel) + Auto-Play VN dengan Volume Boost 2.8x
+// 1. Safe Persistent Audio Sync (file:// & Vercel) + Auto-Play VN dengan Volume Boost 50x
 // 2. Canvas Api Lilin Realistis Multi-Layer + Kepulan Asap Natural 7 Detik
 // 3. Ultra-Detailed 148x186 Shaded 3D Rotating Colored ASCII Flower Engine
 // ==========================================================================
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ------------------------------------------------------------------------
-  // 2. WEB AUDIO VOLUME BOOSTER (GAIN 2.8x + COMPRESSOR) + AUTO-PLAY VN SUBTITLES
+  // 2. WEB AUDIO VOLUME BOOSTER (GAIN 50x + BRICKWALL LIMITER) + AUTO-PLAY VN SUBTITLES
   // ------------------------------------------------------------------------
   const vnAudio1 = document.getElementById('vnAudio1');
   const vnAudio3 = document.getElementById('vnAudio3');
@@ -93,14 +93,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!boostedAudios.has(audioEl)) {
         const src = vnAudioCtx.createMediaElementSource(audioEl);
         const gainNode = vnAudioCtx.createGain();
-        gainNode.gain.value = 2.8; // Naikkan suara VN HP ~280% agar lantang dan jelas!
+        // Boost ekstrem 50x sesuai permintaan user untuk rekaman VN HP yang sangat pelan
+        gainNode.gain.value = 50.0;
 
+        // Brickwall limiter agar suara 50x naik penuh tanpa jebol/pecah parah di speaker HP
         const compressor = vnAudioCtx.createDynamicsCompressor();
-        compressor.threshold.value = -10;
-        compressor.knee.value = 18;
-        compressor.ratio.value = 8;
-        compressor.attack.value = 0.005;
-        compressor.release.value = 0.15;
+        compressor.threshold.value = -2;
+        compressor.knee.value = 4;
+        compressor.ratio.value = 20;
+        compressor.attack.value = 0.002;
+        compressor.release.value = 0.12;
 
         src.connect(gainNode);
         gainNode.connect(compressor);
@@ -173,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
     activeVn = vnEl;
     vnEl.currentTime = 0;
     boostVnVolume(vnEl);
-    duckBg(0.08); // Kecilkan musik latar ekstra rendah agar suara VN jelas sekali
+    duckBg(0.12); // Musik latar konsisten mengecil saat VN menyala, lalu kembali 1.0 saat selesai
 
     fallbackStartTime = performance.now();
     let audioActuallyPlaying = false;

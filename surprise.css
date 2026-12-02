@@ -869,10 +869,11 @@
   margin: -4px 0 0;
 }
 
-/* Mesin Keluarnya Foto + Strip Foto Panjang */
+/* Mesin Keluarnya Foto + Strip Foto Panjang Keluar Persis dari Garis Hitam */
 .photobooth-printer-stage {
   position: relative;
-  width: 100%;
+  width: 98%;
+  max-width: 280px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -880,9 +881,7 @@
 
 .photobooth-out-slot {
   position: relative;
-  width: 88%;
-  max-width: 260px;
-  margin-bottom: -24%;
+  width: 100%;
   z-index: 15;
   pointer-events: none;
 }
@@ -894,20 +893,61 @@
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
 }
 
+/* Viewport klip persis mulai di garis hitam photobooth_out.webp (40.2% dari bawah gambar 612x408) */
+.photobooth-slit-viewport {
+  position: relative;
+  width: 100%;
+  margin-top: -40.2%;
+  padding-bottom: 24px;
+  overflow: hidden;
+  z-index: 16;
+  display: flex;
+  justify-content: center;
+}
+
+/* Lebar konten kartu pada photobooth3.webp (66.2%) x 82.5% = 54.6% -> pas presisi dengan garis hitam 54.7% */
 .photobooth-strip-emerge {
   position: relative;
-  width: 76%;
-  max-width: 230px;
-  z-index: 10;
-  transform: rotate(1.5deg);
-  animation: stopMotionFromTop 0.7s steps(6, end) 0.15s backwards;
+  width: 82.5%;
+  margin-left: -4.2%;
+  transform-origin: top center;
+  will-change: transform;
+  animation: photoboothPrintOut 2.6s cubic-bezier(0.22, 0.78, 0.35, 1) 0.18s both;
 }
 
 .photobooth-strip-large {
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+  margin-top: -3.2%;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.34));
+}
+
+@keyframes photoboothPrintOut {
+  0% {
+    transform: translateY(-102%);
+  }
+  24% {
+    transform: translateY(-74%);
+  }
+  30% {
+    transform: translateY(-71%);
+  }
+  56% {
+    transform: translateY(-42%);
+  }
+  62% {
+    transform: translateY(-39%);
+  }
+  84% {
+    transform: translateY(-13%);
+  }
+  90% {
+    transform: translateY(-10%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
 }
 
 /* ==========================================================================

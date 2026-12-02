@@ -932,18 +932,18 @@ html, body {
   font-weight: 700;
 }
 
-/* Bingkai Polaroid Video */
+/* Bingkai Polaroid Video (Landscape 16:9 untuk vlog.mp4) */
 .polaroid-wrapper {
   position: relative;
-  width: 48%;
-  max-width: 220px;
+  width: 50%;
+  max-width: 240px;
   z-index: 6;
   transform: rotate(2deg);
 }
 
 .polaroid-frame {
   background: #ffffff;
-  padding: 8px 8px 16px;
+  padding: 7px 7px 14px;
   border-radius: 3px;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
   display: flex;
@@ -954,7 +954,7 @@ html, body {
 .polaroid-video-screen {
   position: relative;
   width: 100%;
-  aspect-ratio: 4/5;
+  aspect-ratio: 16 / 9;
   background: #111;
   border-radius: 2px;
   overflow: hidden;

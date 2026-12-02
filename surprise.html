@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Italianno&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261202">
-  <link rel="stylesheet" href="surprise.css?v=20261202b">
+  <link rel="stylesheet" href="style.css?v=20261203">
+  <link rel="stylesheet" href="surprise.css?v=20261203">
 </head>
 <body class="surprise-body">
   
@@ -209,14 +209,16 @@
           </header>
 
           <div class="photobooth-printer-stage">
-            <!-- Slot Keluarnya Kertas Photobooth -->
+            <!-- Slot Keluarnya Kertas Photobooth (Garis Hitam di y=39.5%, lebar 54.7%) -->
             <div class="photobooth-out-slot">
               <img src="assets/stickers/photobooth_out.webp" alt="" class="photobooth-out-img" aria-hidden="true">
             </div>
 
-            <!-- Strip Foto Besar (Sementara Menggunakan filmstrip.webp) -->
-            <div class="photobooth-strip-emerge">
-              <img src="assets/stickers/filmstrip.webp" alt="Galeri Kenangan Kita" class="photobooth-strip-large">
+            <!-- Viewport Masking Persis di Garis Hitam: Kartu Foto Keluar dari Dalam Mesin -->
+            <div class="photobooth-slit-viewport">
+              <div class="photobooth-strip-emerge" id="photoboothStripEmerge">
+                <img src="assets/stickers/photobooth3.webp" alt="Galeri Kenangan Kita" class="photobooth-strip-large">
+              </div>
             </div>
           </div>
 
@@ -367,6 +369,6 @@
 
   <!-- Anime.js CDN untuk Animasi Halus & Enteng -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-  <script src="surprise.js?v=20261202"></script>
+  <script src="surprise.js?v=20261203"></script>
 </body>
 </html>

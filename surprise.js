@@ -77,6 +77,40 @@ document.addEventListener('DOMContentLoaded', () => {
         return window.parent.BirthdayAudio;
       }
     } catch (_) {}
+
+    // Fallback postMessage bridge saat dijalankan di dalam iframe index.html pada file://
+    if (window.parent && window.parent !== window) {
+      let playingState = false;
+      const subs = new Set();
+      const send = (action, value) => {
+        try {
+          window.parent.postMessage({ type: 'BIRTHDAY_AUDIO', action, value }, '*');
+        } catch (_) {}
+      };
+      window.addEventListener('message', (event) => {
+        const data = event && event.data;
+        if (data && data.type === 'BIRTHDAY_AUDIO_STATE') {
+          playingState = !!data.playing;
+          subs.forEach(fn => { try { fn(playingState); } catch (_) {} });
+        }
+      });
+      send('sync');
+      return {
+        play: () => { send('play'); return Promise.resolve(true); },
+        pause: () => { send('pause'); },
+        toggle: () => { send('toggle'); return Promise.resolve(!playingState); },
+        isPlaying: () => playingState,
+        duck: (vol) => send('duck', vol),
+        restore: () => send('restore'),
+        subscribe: (fn) => {
+          subs.add(fn);
+          fn(playingState);
+          send('sync');
+          return () => subs.delete(fn);
+        },
+        navigate: (url) => send('navigate', url)
+      };
+    }
     return null;
   }
 
@@ -227,6 +261,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (surpriseApp) {
       surpriseApp.classList.toggle('photobooth-active', targetSceneKey === 'photobooth');
+    }
+
+    // Restart animasi kartu keluar dari garis hitam photobooth_out.webp tiap kali scene Photobooth dibuka
+    if (targetSceneKey === 'photobooth') {
+      const stripEl = document.getElementById('photoboothStripEmerge');
+      if (stripEl) {
+        stripEl.style.animation = 'none';
+        void stripEl.offsetWidth;
+        stripEl.style.animation = '';
+      }
     }
 
     // Sembunyikan banner WA & hentikan sound effect saat berpindah scene

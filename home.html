@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Italianno&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261203">
 </head>
 <body>
   <!-- Container Scrapbook Mobile-First -->
@@ -303,17 +303,17 @@
           </div>
         </div>
 
-        <!-- Bingkai Polaroid untuk Pemutar Video -->
+        <!-- Bingkai Polaroid untuk Pemutar Video Landscape (vlog.mp4) -->
         <div class="polaroid-wrapper">
           <div class="polaroid-frame">
             <div class="polaroid-video-screen">
-              <video id="birthdayVideo" class="polaroid-video" playsinline loop muted autoplay controls poster="assets/backgrounds/red-paper.webp">
-                <source src="assets/videos/memory.mp4" type="video/mp4">
+              <video id="birthdayVideo" class="polaroid-video" playsinline preload="metadata" controls poster="assets/backgrounds/red-paper.webp">
+                <source src="assets/audio/vlog.mp4" type="video/mp4">
               </video>
               <div class="video-placeholder-overlay" id="videoPlaceholder">
                 <div class="play-pulse-icon">▶</div>
                 <p>Memories of Us</p>
-                <small>Video kenangan siap diputar</small>
+                <small>Klik untuk putar vlog</small>
               </div>
             </div>
             <div class="polaroid-caption">
@@ -328,6 +328,6 @@
 
   </main>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261203"></script>
 </body>
 </html>

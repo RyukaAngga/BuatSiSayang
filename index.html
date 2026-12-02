@@ -37,11 +37,21 @@
       const frame = document.getElementById('appFrame');
       const listeners = new Set();
 
+      function broadcastState() {
+        const playing = !audio.paused && !audio.ended;
+        try {
+          if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage({ type: 'BIRTHDAY_AUDIO_STATE', playing }, '*');
+          }
+        } catch (_) {}
+      }
+
       function notify() {
         const playing = !audio.paused && !audio.ended;
         listeners.forEach(fn => {
           try { fn(playing); } catch (_) {}
         });
+        broadcastState();
       }
 
       audio.addEventListener('play', notify);
@@ -85,13 +95,45 @@
         }
       };
 
-      // Sinkronkan judul tab dengan halaman aktif di dalam frame
+      // Bridge postMessage agar musik tetap 100% menyambung di file:// lokal maupun Vercel https://
+      window.addEventListener('message', (event) => {
+        const data = event && event.data;
+        if (!data || data.type !== 'BIRTHDAY_AUDIO') return;
+        switch (data.action) {
+          case 'play':
+            window.BirthdayAudio.play();
+            break;
+          case 'pause':
+            window.BirthdayAudio.pause();
+            break;
+          case 'toggle':
+            window.BirthdayAudio.toggle();
+            break;
+          case 'duck':
+            window.BirthdayAudio.duck(data.value);
+            break;
+          case 'restore':
+            window.BirthdayAudio.restore();
+            break;
+          case 'navigate':
+            if (typeof data.value === 'string') {
+              window.BirthdayAudio.navigate(data.value);
+            }
+            break;
+          case 'sync':
+            broadcastState();
+            break;
+        }
+      });
+
+      // Sinkronkan judul tab & status audio dengan halaman aktif di dalam frame
       frame.addEventListener('load', () => {
         try {
           if (frame.contentDocument && frame.contentDocument.title) {
             document.title = frame.contentDocument.title;
           }
         } catch (_) {}
+        broadcastState();
       });
     })();
   </script>

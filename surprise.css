@@ -950,6 +950,38 @@
   }
 }
 
+/* Catatan Lucu di Bawah Photobooth */
+.photobooth-bottom-notes {
+  width: 92%;
+  max-width: 270px;
+  margin-top: -6px;
+  text-align: center;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.photobooth-note-main {
+  font-family: var(--font-handwriting, 'Caveat', cursive);
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #2b181b;
+  margin: 0;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.92), 0 0 10px rgba(255, 255, 255, 0.85);
+}
+
+.photobooth-note-sub {
+  font-family: var(--font-handwriting, 'Caveat', cursive);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #8b1820;
+  margin: 0;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.88);
+}
+
 /* ==========================================================================
    SCENE 2C: KUIS HADIAH INTERAKTIF (FULL ASET KERTAS)
    ========================================================================== */

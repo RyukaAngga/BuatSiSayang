@@ -912,7 +912,7 @@
   margin-left: -4.2%;
   transform-origin: top center;
   will-change: transform;
-  animation: photoboothPrintOut 2.6s cubic-bezier(0.22, 0.78, 0.35, 1) 0.18s both;
+  animation: photoboothPrintOut 4.6s cubic-bezier(0.22, 0.78, 0.35, 1) 0.12s both;
 }
 
 .photobooth-strip-large {

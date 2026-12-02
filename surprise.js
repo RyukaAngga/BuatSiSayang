@@ -117,6 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const sharedAudio = getSharedAudio();
   const surpriseAudio = document.getElementById('surpriseAudio');
   const yippieAudio = document.getElementById('yippieAudio');
+  const printerAudio = document.getElementById('printerAudio');
   const musicToggleBtn = document.getElementById('musicToggleBtn');
   let isAudioPlaying = sharedAudio ? sharedAudio.isPlaying() : false;
   let duckRestoreTimer = null;
@@ -163,8 +164,43 @@ document.addEventListener('DOMContentLoaded', () => {
     restoreBgVolume();
   }
 
+  function playPrinterOnce() {
+    if (!printerAudio) return;
+
+    printerAudio.loop = false;
+    printerAudio.pause();
+    printerAudio.currentTime = 0;
+    printerAudio.volume = 1.0;
+
+    if (sharedAudio && sharedAudio.isPlaying()) {
+      sharedAudio.duck(0.35);
+    } else if (surpriseAudio && isAudioPlaying) {
+      surpriseAudio.volume = 0.35;
+    }
+
+    if (duckRestoreTimer) clearTimeout(duckRestoreTimer);
+
+    printerAudio.play().then(() => {
+      duckRestoreTimer = setTimeout(restoreBgVolume, 5300);
+    }).catch(() => {
+      restoreBgVolume();
+    });
+  }
+
+  function stopPrinter() {
+    if (printerAudio) {
+      printerAudio.pause();
+      printerAudio.currentTime = 0;
+    }
+    restoreBgVolume();
+  }
+
   if (yippieAudio) {
     yippieAudio.addEventListener('ended', restoreBgVolume);
+  }
+
+  if (printerAudio) {
+    printerAudio.addEventListener('ended', restoreBgVolume);
   }
 
   if (sharedAudio && musicToggleBtn) {
@@ -263,7 +299,12 @@ document.addEventListener('DOMContentLoaded', () => {
       surpriseApp.classList.toggle('photobooth-active', targetSceneKey === 'photobooth');
     }
 
-    // Restart animasi kartu keluar dari garis hitam photobooth_out.webp tiap kali scene Photobooth dibuka
+    // Sembunyikan banner WA & hentikan sound effect (yippie / printer) saat berpindah scene
+    hideWaTopBanner();
+    stopYippie();
+    stopPrinter();
+
+    // Restart animasi kartu keluar dari garis hitam & putar sound printer 1x (5 detik) tiap buka Photobooth
     if (targetSceneKey === 'photobooth') {
       const stripEl = document.getElementById('photoboothStripEmerge');
       if (stripEl) {
@@ -271,11 +312,8 @@ document.addEventListener('DOMContentLoaded', () => {
         void stripEl.offsetWidth;
         stripEl.style.animation = '';
       }
+      playPrinterOnce();
     }
-
-    // Sembunyikan banner WA & hentikan sound effect saat berpindah scene
-    hideWaTopBanner();
-    stopYippie();
 
     const target = scenes[targetSceneKey];
     if (target) {

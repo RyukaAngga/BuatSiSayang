@@ -671,6 +671,44 @@
   filter: drop-shadow(2px 6px 12px rgba(0, 0, 0, 0.35));
 }
 
+/* Text Link Next Setelah Surat Dibuka (Bukan Button Kotak) */
+.letter-next-wrap {
+  width: 82%;
+  max-width: 300px;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+  z-index: 15;
+}
+
+.story-text-link {
+  display: inline-block;
+  font-family: var(--font-handwriting, 'Caveat', cursive);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #fff9f6;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(255, 249, 246, 0.85);
+  padding-bottom: 1px;
+  line-height: 1.1;
+  text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease, color 0.2s ease;
+}
+
+.story-text-link.ready {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.story-text-link:hover {
+  color: #faedd9;
+  transform: translateX(4px);
+}
+
 /* ==========================================================================
    SHARED FULL-ASSET PAPER STAGES (TANPA CONTAINER CSS PUTIH)
    ========================================================================== */
@@ -1121,6 +1159,7 @@
 
 /* ==========================================================================
    PUSH NOTIFICATION WHATSAPP MELAYANG DI PALING ATAS HALAMAN
+   Pure CSS Spring Transition — 100% Stabil di Local & Vercel Online
    ========================================================================== */
 .wa-notification-card.wa-top-banner {
   position: fixed;
@@ -1130,26 +1169,38 @@
   margin: 0 auto;
   width: calc(100% - 28px);
   max-width: 440px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: #ffffff;
   border-radius: 16px;
   padding: 11px 15px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   text-decoration: none;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.08);
   cursor: pointer;
-  z-index: 999;
+  z-index: 9999;
   opacity: 0;
-  transform: translateY(-150px);
+  visibility: hidden;
+  transform: translate3d(0, -140px, 0);
   pointer-events: none;
-  transition: box-shadow 0.25s ease;
+  will-change: transform, opacity;
+  transition:
+    transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 0.32s ease,
+    visibility 0s linear 0.65s,
+    box-shadow 0.25s ease;
 }
 
 .wa-notification-card.wa-top-banner.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
   pointer-events: auto;
+  transition:
+    transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 0.28s ease,
+    visibility 0s linear 0s,
+    box-shadow 0.25s ease;
 }
 
 .wa-notification-card.wa-top-banner:hover {

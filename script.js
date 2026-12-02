@@ -1,21 +1,28 @@
 // ==========================================================================
-// SCRAPBOOK INTERACTION SCRIPT
+// SCRAPBOOK INTERACTION SCRIPT (Terhubung ke Persistent Audio Shell)
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  
+  const sharedAudio = (window.parent && window.parent !== window && window.parent.BirthdayAudio)
+    ? window.parent.BirthdayAudio
+    : null;
+
   // 1. Interaksi Tombol Amplop (Hero Section) Menuju surprise.html
   const envelopeBtn = document.getElementById('envelopeBtn');
   if (envelopeBtn) {
     envelopeBtn.addEventListener('click', (e) => {
       e.preventDefault();
       const targetUrl = envelopeBtn.getAttribute('href');
-      
+
       // Animasi klik sebelum navigasi
       envelopeBtn.classList.add('clicked');
-      
+
       setTimeout(() => {
-        window.location.href = targetUrl;
+        if (sharedAudio && typeof sharedAudio.navigate === 'function') {
+          sharedAudio.navigate(targetUrl);
+        } else {
+          window.location.href = targetUrl;
+        }
       }, 450);
     });
   }
@@ -25,13 +32,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const vinylRecord = document.getElementById('vinylRecord');
   const bgMusic = document.getElementById('bgMusic');
 
-  // Mulai dalam keadaan berputar perlahan sesuai video
-  let isPlaying = false;
+  let isPlaying = sharedAudio ? sharedAudio.isPlaying() : false;
   if (vinylRecord) {
     vinylRecord.classList.add('spinning');
   }
 
-  if (vinylBtn && bgMusic) {
+  if (sharedAudio) {
+    // Sinkronkan piringan hitam dengan status audio global
+    sharedAudio.subscribe((playing) => {
+      isPlaying = playing;
+      if (vinylRecord) {
+        vinylRecord.classList.toggle('spinning', playing || true);
+      }
+    });
+
+    if (vinylBtn) {
+      vinylBtn.addEventListener('click', () => {
+        sharedAudio.toggle().then((playing) => {
+          isPlaying = playing;
+          if (vinylRecord) {
+            vinylRecord.classList.toggle('spinning', playing);
+          }
+        });
+      });
+    }
+  } else if (vinylBtn && bgMusic) {
     vinylBtn.addEventListener('click', () => {
       if (isPlaying) {
         bgMusic.pause();
@@ -42,7 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
           isPlaying = true;
           if (vinylRecord) vinylRecord.classList.add('spinning');
         }).catch(() => {
-          // Jika file audio belum dimasukkan pengguna ke folder assets/audio/
           isPlaying = !isPlaying;
           if (vinylRecord) {
             vinylRecord.classList.toggle('spinning', isPlaying);
@@ -51,7 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Dengarkan event audio
     bgMusic.addEventListener('play', () => {
       isPlaying = true;
       if (vinylRecord) vinylRecord.classList.add('spinning');
@@ -71,7 +94,6 @@ document.addEventListener('DOMContentLoaded', () => {
       birthdayVideo.play().then(() => {
         videoPlaceholder.classList.add('hidden');
       }).catch(() => {
-        // Jika file video belum disematkan, sembunyikan placeholder untuk melihat frame
         videoPlaceholder.classList.add('hidden');
       });
     });
@@ -99,5 +121,4 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }, { passive: true });
   }
-
 });

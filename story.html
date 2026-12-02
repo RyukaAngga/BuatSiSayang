@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>For You, Sayangg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Italianno&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="story.css">
+</head>
+<body class="story-body">
+
+  <main class="scrapbook-container story-container" id="storyApp">
+
+    <!-- Fallback Audio (hanya dipakai jika dibuka langsung tanpa index.html shell) -->
+    <audio id="storyBgFallback" src="assets/audio/song.mp3" preload="metadata" loop></audio>
+    <!-- Template Voice Notes (User tinggal taruh file vn-page1.mp3 & vn-page3.mp3 di assets/audio/) -->
+    <audio id="vnAudio1" src="assets/audio/vn-page1.mp3" preload="metadata"></audio>
+    <audio id="vnAudio3" src="assets/audio/vn-page3.mp3" preload="metadata"></audio>
+
+    <!-- Background Konsisten Sama Persis dengan Halaman Surat: Gingham Red + Menara Jam -->
+    <div class="story-bg-menara" aria-hidden="true">
+      <img src="assets/stickers/menara_jam.webp" alt="" class="story-menara-img">
+    </div>
+
+    <!-- Tombol Kembali Bulat Simpel -->
+    <button type="button" class="story-back-circle" id="btnStoryBack" aria-label="Kembali" title="Kembali">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+    </button>
+
+    <!-- Floating Music Toggle -->
+    <button class="story-music-float" id="storyMusicBtn" aria-label="Toggle Musik" title="Musik Latar">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+      </svg>
+    </button>
+
+    <!-- =========================================================================
+         PAGE 1: PESAN KETULUSAN + VOICE NOTE (DRAFT NATURAL TYPING)
+         ========================================================================= -->
+    <section class="story-page active" id="storyPage1">
+      <div class="story-paper-stage">
+        <img src="assets/stickers/kertassurat.webp" alt="" class="story-paper-bg" aria-hidden="true">
+
+        <div class="story-paper-content">
+          <h1 class="story-heading">buat kamuu, sayangg</h1>
+
+          <p class="story-text">
+            sebelum kamuu lanjut lebih jauh, akuu mau bilang sesuatu dulu. jujur akuu agak takut kalau ini nggak sepenuhnya sesuai ekspektasi kamuu.
+          </p>
+
+          <p class="story-text">
+            tapi akuu pengen kamuu tahu, akuu bikin semua ini bukan karena untuk pulang ke rumah kamuu, bukan karena terpaksa, dan bukan cuma karena kamuu mau.
+          </p>
+
+          <p class="story-text">
+            ini beneran murni dari keinginan akuu sendiri. akuu buat dengan sepenuh hati khusus buat kamuu, karena kamuu seberarti itu buat akuu.
+          </p>
+
+          <!-- Voice Note Player Minimalis (Template vn-page1.mp3) -->
+          <div class="vn-player" data-audio="vnAudio1">
+            <button type="button" class="vn-play-btn" aria-label="Putar Voice Note">
+              <svg class="vn-icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg class="vn-icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              </svg>
+            </button>
+            <div class="vn-wave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span class="vn-label">dengerin suara akuu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-nav-row">
+        <a href="#page2" class="text-nav-link" data-goto="2">Next →</a>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 2: KUE ULANG TAHUN INTERAKTIF (cakehbd.webp + API CODED + TIUP)
+         ========================================================================= -->
+    <section class="story-page" id="storyPage2">
+      <div class="cake-header">
+        <h2 class="cake-title" id="cakeTitle">make a wish dulu ya sayangg</h2>
+        <p class="cake-sub" id="cakeSub">pejamkan mata sebentar, simpan doa paling baik kamuu, lalu tiup lilinnya</p>
+      </div>
+
+      <!-- Kue Ulang Tahun Asli (cakehbd.webp) + Api Multi-Layer Coded Tepat di Ujung Lilin -->
+      <div class="cake-stage" id="cakeStage">
+        <img src="assets/stickers/cakehbd.webp" alt="Kue Ulang Tahun" class="cake-img">
+
+        <!-- Api Lilin Multi-Layer + Bara Sumbu + Asap Halus (Tepat di left: 33.5%, top: 19.4%) -->
+        <div class="candle-flame-anchor" id="candleFlameAnchor" aria-hidden="true">
+          <div class="flame-halo"></div>
+          <div class="flame-body">
+            <div class="flame-outer"></div>
+            <div class="flame-mid"></div>
+            <div class="flame-inner"></div>
+          </div>
+          <div class="wick-ember"></div>
+          <div class="smoke-plume">
+            <span class="smoke-wisp w1"></span>
+            <span class="smoke-wisp w2"></span>
+            <span class="smoke-wisp w3"></span>
+            <span class="smoke-wisp w4"></span>
+            <span class="smoke-wisp w5"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aksi Tiup Lilin (Text Links Bersih, Tanpa Button Kotak) -->
+      <div class="cake-controls" id="cakeControls">
+        <a href="#blow" class="text-nav-link cake-blow-link" id="btnBlowClick">tiup lilinnya</a>
+        <a href="#mic" class="text-nav-sublink" id="btnBlowMic">atau tiup lewat mic</a>
+        <span class="mic-status" id="micStatus" aria-live="polite"></span>
+      </div>
+
+      <!-- Pesan & Next Setelah Lilin Padam -->
+      <div class="cake-after-blow" id="cakeAfterBlow">
+        <p class="cake-wish-msg">yeayy... semoga semua doa baik kamuu terkabul ya sayanggg</p>
+        <div class="story-nav-row">
+          <a href="#page3" class="text-nav-link" data-goto="3">Next →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 3: SAFE SPACE ("JANGAN MENYENDIRI") & UCAPAN ULANG TAHUN PENUTUP
+         ========================================================================= -->
+    <section class="story-page" id="storyPage3">
+      <div class="story-paper-stage">
+        <img src="assets/stickers/kertassurat.webp" alt="" class="story-paper-bg" aria-hidden="true">
+
+        <div class="story-paper-content">
+          <h2 class="story-heading">jangan pernah sendirian ya</h2>
+
+          <p class="story-text">
+            sayangg, satu hal yang harus selalu kamuu inget... kalau lagi capek, sedih, bingung, atau ada masalah apapun, jangan selalu menyendiri ya.
+          </p>
+
+          <p class="story-text">
+            sender aja ke akuu, apa-apa ke akuu, selalu repotin akuu juga nggak jadi masalah sama sekali. serius, akuu malah seneng kalau kamuu selalu ceritaa ke akuu.
+          </p>
+
+          <p class="story-text story-text-accent">
+            selamat ulang tahun sekali lagi ya sayanggg. sehat selalu, bahagia terus, dan terima kasih sudah jadi bagian paling indah di hidup akuu.
+          </p>
+
+          <!-- Voice Note Player Opsional (Template vn-page3.mp3) -->
+          <div class="vn-player" data-audio="vnAudio3">
+            <button type="button" class="vn-play-btn" aria-label="Putar Voice Note">
+              <svg class="vn-icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg class="vn-icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              </svg>
+            </button>
+            <div class="vn-wave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span class="vn-label">pesan suara buat kamuu</span>
+          </div>
+        </div>
+
+        <!-- Stiker Hati "i wish you could see yourself..." -->
+        <div class="story-heart-sticker" aria-hidden="true">
+          <img src="assets/stickers/you_are_beautiful.webp" alt="">
+        </div>
+      </div>
+
+      <div class="story-nav-row">
+        <a href="#page4" class="text-nav-link" data-goto="4">Next →</a>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 4 (FINALE): ANIMASI BUNGA ASCII BERWARNA ALA PYTHON DI KONTAINER POTRET
+         ========================================================================= -->
+    <section class="story-page" id="storyPage4">
+      <div class="ascii-outer-frame">
+        <div class="ascii-terminal-card">
+          <div class="ascii-terminal-bar" aria-hidden="true">
+            <span class="t-dot t-red"></span>
+            <span class="t-dot t-yellow"></span>
+            <span class="t-dot t-green"></span>
+            <span class="t-title">bloom_for_you.py</span>
+          </div>
+
+          <div class="ascii-canvas-wrap">
+            <canvas id="asciiFlowerCanvas" width="380" height="490"></canvas>
+          </div>
+
+          <div class="ascii-terminal-footer">
+            <span class="ascii-caption" id="asciiCaption">tetesan kecil yang tumbuh buat kamuu...</span>
+          </div>
+        </div>
+
+        <div class="story-nav-row story-nav-finale">
+          <a href="#replay" class="text-nav-sublink" id="btnReplayAscii">ulang animasi</a>
+          <a href="surprise.html" class="text-nav-link" id="btnBackToSurprise">kembali ke pilihan →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="story.js"></script>
+</body>
+</html>

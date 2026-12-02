@@ -69,12 +69,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ------------------------------------------------------------------------
-  // 2. AUDIO LENGKAP: MUSIK LATAR & SOUND EFFECT YIPPIE (1X PLAY + DUCKING)
+  // 2. AUDIO LENGKAP: PERSISTENT GLOBAL AUDIO + SOUND EFFECT YIPPIE (1X PLAY)
   // ------------------------------------------------------------------------
+  const sharedAudio = (window.parent && window.parent !== window && window.parent.BirthdayAudio)
+    ? window.parent.BirthdayAudio
+    : null;
   const surpriseAudio = document.getElementById('surpriseAudio');
   const yippieAudio = document.getElementById('yippieAudio');
   const musicToggleBtn = document.getElementById('musicToggleBtn');
-  let isAudioPlaying = false;
+  let isAudioPlaying = sharedAudio ? sharedAudio.isPlaying() : false;
   let duckRestoreTimer = null;
 
   function restoreBgVolume() {
@@ -82,7 +85,9 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(duckRestoreTimer);
       duckRestoreTimer = null;
     }
-    if (surpriseAudio) {
+    if (sharedAudio) {
+      sharedAudio.restore();
+    } else if (surpriseAudio) {
       surpriseAudio.volume = 1.0;
     }
   }
@@ -94,18 +99,17 @@ document.addEventListener('DOMContentLoaded', () => {
     yippieAudio.pause();
     yippieAudio.currentTime = 0;
 
-    // Kecilkan volume musik latar sementara selama yippie berbunyi
-    if (surpriseAudio && isAudioPlaying) {
+    if (sharedAudio && sharedAudio.isPlaying()) {
+      sharedAudio.duck(0.2);
+    } else if (surpriseAudio && isAudioPlaying) {
       surpriseAudio.volume = 0.2;
     }
 
     if (duckRestoreTimer) clearTimeout(duckRestoreTimer);
 
     yippieAudio.play().then(() => {
-      // Fallback pengembalian volume maksimal 10.5 detik
       duckRestoreTimer = setTimeout(restoreBgVolume, 10500);
     }).catch(() => {
-      // Jika assets/audio/yippie.mp3 belum dimasukkan, langsung pulihkan volume
       restoreBgVolume();
     });
   }
@@ -122,15 +126,23 @@ document.addEventListener('DOMContentLoaded', () => {
     yippieAudio.addEventListener('ended', restoreBgVolume);
   }
 
-  if (musicToggleBtn && surpriseAudio) {
+  if (sharedAudio && musicToggleBtn) {
+    sharedAudio.subscribe((playing) => {
+      isAudioPlaying = playing;
+      musicToggleBtn.classList.toggle('playing', playing);
+    });
+
+    musicToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sharedAudio.toggle();
+    });
+  } else if (musicToggleBtn && surpriseAudio) {
     const startAudioOnFirstTouch = () => {
       if (!isAudioPlaying) {
         surpriseAudio.play().then(() => {
           isAudioPlaying = true;
           musicToggleBtn.classList.add('playing');
-        }).catch(() => {
-          // Autoplay dicegah browser
-        });
+        }).catch(() => {});
       }
       document.removeEventListener('click', startAudioOnFirstTouch);
       document.removeEventListener('touchstart', startAudioOnFirstTouch);
@@ -166,48 +178,42 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Navigasi ke Beranda (jika dibuka standalone tanpa shell, arahkan ke index.html)
+  const btnBackHome = document.getElementById('btnBackHome');
+  if (btnBackHome && !sharedAudio) {
+    btnBackHome.setAttribute('href', 'index.html');
+  }
+
   // ------------------------------------------------------------------------
-  // 3. NOTIFIKASI WHATSAPP MELAYANG DI PALING ATAS HALAMAN
+  // 3. NOTIFIKASI WHATSAPP MELAYANG DI PALING ATAS HALAMAN (PURE CSS STABIL)
   // ------------------------------------------------------------------------
   const waNotificationCard = document.getElementById('waNotificationCard');
+  let waShowTimer = null;
 
   function showWaTopBanner() {
     if (!waNotificationCard) return;
-    waNotificationCard.classList.add('visible');
+    if (waShowTimer) clearTimeout(waShowTimer);
 
-    if (typeof anime !== 'undefined') {
-      anime.remove(waNotificationCard);
-      anime({
-        targets: waNotificationCard,
-        translateY: [-150, 0],
-        opacity: [0, 1],
-        easing: 'easeOutElastic(1, .75)',
-        duration: 950,
-        delay: 500
+    // Pastikan tidak ada inline transform/opacity sisa
+    waNotificationCard.style.removeProperty('transform');
+    waNotificationCard.style.removeProperty('opacity');
+    waNotificationCard.classList.remove('visible');
+
+    // Muncul setelah 420ms layaknya push notification WhatsApp masuk
+    waShowTimer = setTimeout(() => {
+      requestAnimationFrame(() => {
+        waNotificationCard.classList.add('visible');
       });
-    } else {
-      waNotificationCard.style.opacity = '1';
-      waNotificationCard.style.transform = 'translateY(0)';
-    }
+    }, 420);
   }
 
   function hideWaTopBanner() {
     if (!waNotificationCard) return;
-    waNotificationCard.classList.remove('visible');
-
-    if (typeof anime !== 'undefined') {
-      anime.remove(waNotificationCard);
-      anime({
-        targets: waNotificationCard,
-        translateY: -150,
-        opacity: 0,
-        easing: 'easeInQuad',
-        duration: 280
-      });
-    } else {
-      waNotificationCard.style.opacity = '0';
-      waNotificationCard.style.transform = 'translateY(-150px)';
+    if (waShowTimer) {
+      clearTimeout(waShowTimer);
+      waShowTimer = null;
     }
+    waNotificationCard.classList.remove('visible');
   }
 
   // ------------------------------------------------------------------------
@@ -287,6 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnOpenClosedEnvelope = document.getElementById('btnOpenClosedEnvelope');
   const letterOpenCursive = document.getElementById('letterOpenCursive');
   const letterWrittenContent = document.getElementById('letterWrittenContent');
+  const letterNextLink = document.getElementById('letterNextLink');
   let typewriterTimers = [];
 
   function clearTypewriter() {
@@ -297,14 +304,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function startLetterTypewriter() {
     if (!letterWrittenContent) return;
     clearTypewriter();
+    if (letterNextLink) letterNextLink.classList.remove('ready');
 
     const textTargets = Array.from(letterWrittenContent.querySelectorAll('[data-type]'));
     textTargets.forEach(el => {
       el.textContent = '';
     });
 
-    let currentDelay = 500; // Mulai menulis setelah animasi stop-motion kertas selesai
-    const charInterval = 28; // Kecepatan ketik kiri ke kanan per huruf (ms)
+    let currentDelay = 500;
+    const charInterval = 28;
 
     textTargets.forEach(el => {
       const fullText = el.getAttribute('data-type') || '';
@@ -316,8 +324,16 @@ document.addEventListener('DOMContentLoaded', () => {
         typewriterTimers.push(timerId);
         currentDelay += charInterval;
       }
-      currentDelay += 160; // Jeda tipis antar paragraf
+      currentDelay += 160;
     });
+
+    // Munculkan text link "Next →" setelah surat dibuka (begitu sebagian/seluruh teks mulai selesai)
+    if (letterNextLink) {
+      const showNextTimer = setTimeout(() => {
+        letterNextLink.classList.add('ready');
+      }, Math.min(currentDelay, 1600));
+      typewriterTimers.push(showNextTimer);
+    }
   }
 
   function openLetter() {
@@ -328,6 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function resetLetterState() {
     clearTypewriter();
+    if (letterNextLink) letterNextLink.classList.remove('ready');
     if (letterOpenedView) letterOpenedView.classList.remove('active');
     if (letterClosedView) letterClosedView.classList.add('active');
     if (letterWrittenContent) {

@@ -1,0 +1,694 @@
+/* ==========================================================================
+   STORY.CSS — 4 Halaman Lanjutan (Background Konsisten Gingham + Menara Jam)
+   Nol Emoji, Full-Asset Kertas, Api Lilin Multi-Layer, & Kontainer ASCII Potret
+   ========================================================================== */
+
+.story-body {
+  background-color: #120204;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  color: #fffdfa;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.story-container {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  background-image: url('assets/backgrounds/gingham-red.webp');
+  background-repeat: repeat;
+  background-size: 260px auto;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Background Menara Jam Full Konsisten Sama Persis Halaman Surat */
+.story-bg-menara {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.story-menara-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: right bottom;
+  filter: drop-shadow(4px 0 14px rgba(0, 0, 0, 0.35));
+}
+
+/* Tombol Kembali Bulat Simpel */
+.story-back-circle {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  z-index: 50;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.story-back-circle:hover {
+  transform: scale(1.08);
+  background: #ffffff;
+}
+
+/* Floating Audio Toggle */
+.story-music-float {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #8b1820;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  transition: transform 0.25s ease;
+}
+
+.story-music-float.playing {
+  animation: pulseHint 2s infinite ease-in-out;
+}
+
+/* Stop-Motion Page Transitions */
+@keyframes storyStopMotionIn {
+  0% { opacity: 0; transform: translateX(64px) scale(0.96); }
+  1% { opacity: 1; transform: translateX(48px) scale(0.97); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.story-page {
+  display: none;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  padding: 58px 16px 24px;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-page.active {
+  display: flex;
+  animation: storyStopMotionIn 0.45s steps(5, end) backwards;
+}
+
+/* ==========================================================================
+   PAGE 1 & PAGE 3: FULL-ASSET KERTAS SURAT (kertassurat.webp) + VOICE NOTE
+   ========================================================================== */
+.story-paper-stage {
+  position: relative;
+  width: 94%;
+  max-width: 350px;
+  aspect-ratio: 360 / 540;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-0.8deg);
+}
+
+.story-paper-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45));
+}
+
+.story-paper-content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  padding: 15% 12% 12%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #2b221d;
+  overflow: hidden;
+}
+
+.story-heading {
+  font-family: var(--font-handwriting, 'Caveat', cursive);
+  font-size: 1.75rem;
+  color: #8b1820;
+  line-height: 1.05;
+  margin: 0 0 8px;
+}
+
+.story-text {
+  font-size: 0.78rem;
+  line-height: 1.54;
+  color: #362a24;
+  margin: 0 0 8px;
+}
+
+.story-text-accent {
+  font-weight: 600;
+  color: #8b1820;
+}
+
+/* Voice Note Player Minimalis */
+.vn-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-top: 1px dashed rgba(139, 24, 32, 0.3);
+  margin-top: auto;
+}
+
+.vn-play-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #8b1820;
+  color: #fffdfa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(139, 24, 32, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.vn-play-btn:hover {
+  transform: scale(1.07);
+}
+
+.vn-icon-pause {
+  display: none;
+}
+
+.vn-player.playing .vn-icon-play {
+  display: none;
+}
+
+.vn-player.playing .vn-icon-pause {
+  display: block;
+}
+
+.vn-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+}
+
+.vn-wave span {
+  width: 2.5px;
+  height: 6px;
+  border-radius: 2px;
+  background: rgba(139, 24, 32, 0.55);
+  transition: height 0.2s ease;
+}
+
+.vn-wave span:nth-child(2n) { height: 11px; }
+.vn-wave span:nth-child(3n) { height: 15px; }
+
+.vn-player.playing .vn-wave span {
+  background: #8b1820;
+  animation: vnWaveBar 0.7s ease-in-out infinite alternate;
+}
+
+.vn-player.playing .vn-wave span:nth-child(2) { animation-delay: 0.1s; }
+.vn-player.playing .vn-wave span:nth-child(3) { animation-delay: 0.2s; }
+.vn-player.playing .vn-wave span:nth-child(4) { animation-delay: 0.3s; }
+.vn-player.playing .vn-wave span:nth-child(5) { animation-delay: 0.15s; }
+.vn-player.playing .vn-wave span:nth-child(6) { animation-delay: 0.25s; }
+.vn-player.playing .vn-wave span:nth-child(7) { animation-delay: 0.35s; }
+.vn-player.playing .vn-wave span:nth-child(8) { animation-delay: 0.05s; }
+
+@keyframes vnWaveBar {
+  0% { height: 4px; }
+  100% { height: 17px; }
+}
+
+.vn-label {
+  font-family: var(--font-typewriter, 'Courier Prime', monospace);
+  font-size: 0.68rem;
+  color: #5c463c;
+}
+
+/* Stiker Hati "i wish you could see yourself..." di Page 3 */
+.story-heart-sticker {
+  position: absolute;
+  bottom: -24px;
+  left: -18px;
+  width: 96px;
+  z-index: 12;
+  transform: rotate(-10deg);
+  pointer-events: none;
+}
+
+.story-heart-sticker img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(2px 6px 12px rgba(0, 0, 0, 0.35));
+}
+
+/* Text Link Navigasi (BUKAN BUTTON KOTAK) */
+.story-nav-row {
+  width: 94%;
+  max-width: 350px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 14px;
+  z-index: 15;
+}
+
+.text-nav-link {
+  display: inline-block;
+  font-family: var(--font-handwriting, 'Caveat', cursive);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #fff9f6;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(255, 249, 246, 0.85);
+  padding-bottom: 1px;
+  line-height: 1.1;
+  text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.text-nav-link:hover {
+  color: #faedd9;
+  transform: translateX(3px);
+}
+
+.text-nav-sublink {
+  display: inline-block;
+  font-family: var(--font-typewriter, 'Courier Prime', monospace);
+  font-size: 0.76rem;
+  color: #faedd9;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(250, 237, 217, 0.75);
+  text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.75);
+  cursor: pointer;
+  opacity: 0.92;
+  transition: opacity 0.2s ease;
+}
+
+.text-nav-sublink:hover {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   PAGE 2: KUE ULANG TAHUN (cakehbd.webp) + API CODED MULTI-LAYER + ASAP
+   ========================================================================== */
+.cake-header {
+  text-align: center;
+  margin-bottom: 4px;
+  z-index: 12;
+}
+
+.cake-title {
+  font-family: var(--font-handwriting, 'Caveat', cursive);
+  font-size: 2.05rem;
+  color: #fff9f6;
+  text-shadow: 1px 2px 10px rgba(0, 0, 0, 0.75);
+  margin: 0 0 2px;
+  line-height: 1.1;
+}
+
+.cake-sub {
+  font-size: 0.75rem;
+  color: #faedd9;
+  max-width: 280px;
+  margin: 0 auto;
+  line-height: 1.35;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+
+.cake-stage {
+  position: relative;
+  width: 82%;
+  max-width: 315px;
+  aspect-ratio: 736 / 981;
+  margin: -18px auto 0;
+  z-index: 10;
+}
+
+.cake-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
+}
+
+/* Jangkar Api Tepat di Ujung Sumbu Lilin cakehbd.webp (x=33.5%, y=19.4%) */
+.candle-flame-anchor {
+  position: absolute;
+  left: 33.5%;
+  top: 19.4%;
+  width: 0;
+  height: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Layer 1: Pendaran Cahaya Hangat */
+.flame-halo {
+  position: absolute;
+  left: -46px;
+  top: -58px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 200, 90, 0.52) 0%, rgba(255, 130, 30, 0.22) 45%, transparent 72%);
+  animation: haloFlicker 1.1s ease-in-out infinite alternate;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Layer 2-4: Badan Api Multi-Layer (Oranye -> Kuning -> Putih-Biru) */
+.flame-body {
+  position: absolute;
+  left: -13px;
+  top: -38px;
+  width: 26px;
+  height: 40px;
+  transform-origin: center bottom;
+  animation: flameDance 1.4s ease-in-out infinite;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.flame-outer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 72%, #ffae24 0%, #ff6a00 62%, rgba(220, 45, 0, 0.85) 100%);
+  border-radius: 50% 50% 48% 48% / 68% 68% 32% 32%;
+  filter: blur(0.6px) drop-shadow(0 0 8px rgba(255, 145, 20, 0.9));
+  animation: flameOuterWave 0.55s ease-in-out infinite alternate;
+}
+
+.flame-mid {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 3px;
+  height: 28px;
+  background: radial-gradient(ellipse at 50% 75%, #fff8c9 0%, #ffd23f 65%, rgba(255, 165, 0, 0.7) 100%);
+  border-radius: 50% 50% 45% 45% / 68% 68% 32% 32%;
+  filter: blur(0.4px);
+}
+
+.flame-inner {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 2px;
+  height: 13px;
+  background: radial-gradient(ellipse at 50% 80%, rgba(120, 195, 255, 0.95) 0%, #ffffff 55%, rgba(255, 250, 210, 0.4) 100%);
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+}
+
+/* Layer 5: Bara Abu Tipis di Ujung Sumbu Saat Baru Padam */
+.wick-ember {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff7b29 0%, #b82200 70%, transparent 100%);
+  box-shadow: 0 0 6px #ff6a00;
+  opacity: 0;
+}
+
+/* Layer 6: Kepulan Asap Berlapis Saat Api Ditiup */
+.smoke-plume {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 0;
+  height: 0;
+}
+
+.smoke-wisp {
+  position: absolute;
+  left: -7px;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 235, 240, 0.75) 0%, rgba(185, 185, 195, 0.35) 55%, transparent 100%);
+  filter: blur(3px);
+  opacity: 0;
+}
+
+/* State: Lilin Padam (Ditiup) */
+.candle-flame-anchor.blown-out .flame-body,
+.candle-flame-anchor.blown-out .flame-halo {
+  opacity: 0;
+  transform: scale(0.15) translateY(8px);
+}
+
+.candle-flame-anchor.blown-out .wick-ember {
+  animation: emberFade 2.2s ease-out forwards;
+}
+
+.candle-flame-anchor.blown-out .smoke-wisp {
+  animation: smokeRise 2.6s ease-out forwards;
+}
+
+.candle-flame-anchor.blown-out .smoke-wisp.w2 { animation-delay: 0.22s; left: -4px; width: 18px; height: 18px; }
+.candle-flame-anchor.blown-out .smoke-wisp.w3 { animation-delay: 0.45s; left: -10px; width: 22px; height: 22px; }
+.candle-flame-anchor.blown-out .smoke-wisp.w4 { animation-delay: 0.72s; left: -5px; width: 24px; height: 24px; }
+.candle-flame-anchor.blown-out .smoke-wisp.w5 { animation-delay: 1.05s; left: -9px; width: 28px; height: 28px; }
+
+@keyframes haloFlicker {
+  0% { transform: scale(0.94); opacity: 0.8; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes flameDance {
+  0%, 100% { transform: rotate(-2.5deg) scaleY(1); }
+  25% { transform: rotate(2deg) scaleY(1.05) scaleX(0.96); }
+  50% { transform: rotate(-1.5deg) scaleY(0.96) scaleX(1.03); }
+  75% { transform: rotate(3deg) scaleY(1.04) scaleX(0.97); }
+}
+
+@keyframes flameOuterWave {
+  0% { border-radius: 50% 50% 48% 48% / 68% 68% 32% 32%; }
+  100% { border-radius: 46% 54% 48% 48% / 72% 64% 36% 28%; }
+}
+
+@keyframes emberFade {
+  0% { opacity: 1; transform: scale(1.1); }
+  45% { opacity: 0.85; transform: scale(0.95); }
+  100% { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  18% {
+    opacity: 0.75;
+    transform: translate(6px, -20px) scale(1.1);
+  }
+  55% {
+    opacity: 0.45;
+    transform: translate(-10px, -58px) scale(1.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, -110px) scale(2.6);
+  }
+}
+
+.cake-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  z-index: 15;
+}
+
+.cake-controls.hidden {
+  display: none;
+}
+
+.mic-status {
+  font-family: var(--font-typewriter, 'Courier Prime', monospace);
+  font-size: 0.68rem;
+  color: #fff9f6;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  min-height: 1em;
+}
+
+.cake-after-blow {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 6px;
+  z-index: 15;
+}
+
+.cake-after-blow.visible {
+  display: flex;
+  animation: storyStopMotionIn 0.45s steps(4, end) backwards;
+}
+
+.cake-wish-msg {
+  font-family: var(--font-handwriting, 'Caveat', cursive);
+  font-size: 1.45rem;
+  color: #fff9f6;
+  text-align: center;
+  text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.8);
+  margin: 0 0 4px;
+}
+
+/* ==========================================================================
+   PAGE 4 (FINALE): KONTAINER POTRET ASCII BUNGA ALA PYTHON/TIKTOK
+   ========================================================================== */
+#storyPage4 {
+  padding: 58px 20px 24px;
+}
+
+.ascii-outer-frame {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Kontainer Vertikal Potret (Jarak ~75px di desktop, responsif di HP) */
+.ascii-terminal-card {
+  width: 100%;
+  background: #08090e;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-height: 760px) {
+  #storyPage4 {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+}
+
+.ascii-terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  background: #12141f;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.t-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.t-red { background: #ff5f56; }
+.t-yellow { background: #ffbd2e; }
+.t-green { background: #27c93f; }
+
+.t-title {
+  margin-left: 6px;
+  font-family: var(--font-typewriter, 'Courier Prime', monospace);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.ascii-canvas-wrap {
+  width: 100%;
+  aspect-ratio: 380 / 480;
+  background: #06070c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#asciiFlowerCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ascii-terminal-footer {
+  padding: 8px 12px;
+  background: #0d0f18;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: center;
+}
+
+.ascii-caption {
+  font-family: var(--font-typewriter, 'Courier Prime', monospace);
+  font-size: 0.7rem;
+  color: #b8d8ff;
+}
+
+.story-nav-finale {
+  justify-content: space-between;
+  margin-top: 12px;
+  max-width: 390px;
+}
+
+@media (max-width: 380px) {
+  .story-text {
+    font-size: 0.72rem;
+    line-height: 1.46;
+  }
+  .story-heading {
+    font-size: 1.55rem;
+  }
+  .cake-title {
+    font-size: 1.75rem;
+  }
+}

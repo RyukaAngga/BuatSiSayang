@@ -156,28 +156,30 @@
   z-index: 5;
   width: 100%;
   height: 100%;
-  padding: 15% 12% 12%;
+  padding: 15% 12% 14%;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 10px;
   color: #2b221d;
   overflow: hidden;
 }
 
 .story-heading {
   font-family: var(--font-handwriting, 'Caveat', cursive);
-  font-size: 1.75rem;
+  font-size: 1.8rem;
   color: #8b1820;
   line-height: 1.05;
-  margin: 0 0 8px;
+  margin: 0 0 2px;
+  min-height: 1.15em;
 }
 
 .story-text {
-  font-size: 0.78rem;
-  line-height: 1.54;
+  font-size: 0.8rem;
+  line-height: 1.58;
   color: #362a24;
-  margin: 0 0 8px;
+  margin: 0;
 }
 
 .story-text-accent {
@@ -185,88 +187,18 @@
   color: #8b1820;
 }
 
-/* Voice Note Player Minimalis */
-.vn-player {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 10px;
-  border-top: 1px dashed rgba(139, 24, 32, 0.3);
-  margin-top: auto;
+/* Kursor Menulis Halus saat Subtitle Berjalan */
+.typing-active::after {
+  content: '|';
+  display: inline-block;
+  margin-left: 2px;
+  color: #8b1820;
+  animation: cursorBlink 0.7s steps(2, end) infinite;
 }
 
-.vn-play-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: none;
-  background: #8b1820;
-  color: #fffdfa;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  box-shadow: 0 3px 10px rgba(139, 24, 32, 0.35);
-  transition: transform 0.2s ease;
-}
-
-.vn-play-btn:hover {
-  transform: scale(1.07);
-}
-
-.vn-icon-pause {
-  display: none;
-}
-
-.vn-player.playing .vn-icon-play {
-  display: none;
-}
-
-.vn-player.playing .vn-icon-pause {
-  display: block;
-}
-
-.vn-wave {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  height: 18px;
-}
-
-.vn-wave span {
-  width: 2.5px;
-  height: 6px;
-  border-radius: 2px;
-  background: rgba(139, 24, 32, 0.55);
-  transition: height 0.2s ease;
-}
-
-.vn-wave span:nth-child(2n) { height: 11px; }
-.vn-wave span:nth-child(3n) { height: 15px; }
-
-.vn-player.playing .vn-wave span {
-  background: #8b1820;
-  animation: vnWaveBar 0.7s ease-in-out infinite alternate;
-}
-
-.vn-player.playing .vn-wave span:nth-child(2) { animation-delay: 0.1s; }
-.vn-player.playing .vn-wave span:nth-child(3) { animation-delay: 0.2s; }
-.vn-player.playing .vn-wave span:nth-child(4) { animation-delay: 0.3s; }
-.vn-player.playing .vn-wave span:nth-child(5) { animation-delay: 0.15s; }
-.vn-player.playing .vn-wave span:nth-child(6) { animation-delay: 0.25s; }
-.vn-player.playing .vn-wave span:nth-child(7) { animation-delay: 0.35s; }
-.vn-player.playing .vn-wave span:nth-child(8) { animation-delay: 0.05s; }
-
-@keyframes vnWaveBar {
-  0% { height: 4px; }
-  100% { height: 17px; }
-}
-
-.vn-label {
-  font-family: var(--font-typewriter, 'Courier Prime', monospace);
-  font-size: 0.68rem;
-  color: #5c463c;
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 /* Stiker Hati "i wish you could see yourself..." di Page 3 */

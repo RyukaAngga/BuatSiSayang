@@ -16,9 +16,9 @@
 
     <!-- Fallback Audio (hanya dipakai jika dibuka langsung tanpa index.html shell) -->
     <audio id="storyBgFallback" src="assets/audio/song.mp3" preload="metadata" loop></audio>
-    <!-- Template Voice Notes (User tinggal taruh file vn-page1.mp3 & vn-page3.mp3 di assets/audio/) -->
-    <audio id="vnAudio1" src="assets/audio/vn-page1.mp3" preload="metadata"></audio>
-    <audio id="vnAudio3" src="assets/audio/vn-page3.mp3" preload="metadata"></audio>
+    <!-- Auto-Play Voice Notes (Otomatis menyala saat masuk halaman, berhenti otomatis saat pindah halaman) -->
+    <audio id="vnAudio1" src="assets/audio/vnpertama.mp3" preload="auto"></audio>
+    <audio id="vnAudio3" src="assets/audio/vnkedua.mp3" preload="auto"></audio>
 
     <!-- Background Konsisten Sama Persis dengan Halaman Surat: Gingham Red + Menara Jam -->
     <div class="story-bg-menara" aria-hidden="true">
@@ -41,42 +41,20 @@
     </button>
 
     <!-- =========================================================================
-         PAGE 1: PESAN KETULUSAN + VOICE NOTE (DRAFT NATURAL TYPING)
+         PAGE 1: PESAN KETULUSAN (AUTO-PLAY vnpertama.mp3 + SUBTITLE TYPEWRITER)
          ========================================================================= -->
     <section class="story-page active" id="storyPage1">
       <div class="story-paper-stage">
         <img src="assets/stickers/kertassurat.webp" alt="" class="story-paper-bg" aria-hidden="true">
 
-        <div class="story-paper-content">
-          <h1 class="story-heading">buat kamuu, sayangg</h1>
+        <div class="story-paper-content" id="subtitlePage1" aria-live="polite">
+          <h1 class="story-heading" data-sub="buat kamuu, sayangg"></h1>
 
-          <p class="story-text">
-            sebelum kamuu lanjut lebih jauh, akuu mau bilang sesuatu dulu. jujur akuu agak takut kalau ini nggak sepenuhnya sesuai ekspektasi kamuu.
-          </p>
+          <p class="story-text" data-sub="sebelum kamuu lanjut lebih jauh, akuu mau bilang sesuatu dulu. jujur akuu agak takut kalau ini nggak sepenuhnya sesuai ekspektasi kamuu."></p>
 
-          <p class="story-text">
-            tapi akuu pengen kamuu tahu, akuu bikin semua ini bukan karena untuk pulang ke rumah kamuu, bukan karena terpaksa, dan bukan cuma karena kamuu mau.
-          </p>
+          <p class="story-text" data-sub="tapi akuu pengen kamuu tahu, akuu bikin semua ini bukan karena untuk pulang ke rumah kamuu, bukan karena terpaksa, dan bukan cuma karena kamuu mau."></p>
 
-          <p class="story-text">
-            ini beneran murni dari keinginan akuu sendiri. akuu buat dengan sepenuh hati khusus buat kamuu, karena kamuu seberarti itu buat akuu.
-          </p>
-
-          <!-- Voice Note Player Minimalis (Template vn-page1.mp3) -->
-          <div class="vn-player" data-audio="vnAudio1">
-            <button type="button" class="vn-play-btn" aria-label="Putar Voice Note">
-              <svg class="vn-icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-              <svg class="vn-icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-              </svg>
-            </button>
-            <div class="vn-wave" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <span class="vn-label">dengerin suara akuu</span>
-          </div>
+          <p class="story-text" data-sub="ini beneran murni dari keinginan akuu sendiri. akuu buat dengan sepenuh hati khusus buat kamuu, karena kamuu seberarti itu buat akuu."></p>
         </div>
       </div>
 
@@ -134,42 +112,20 @@
     </section>
 
     <!-- =========================================================================
-         PAGE 3: SAFE SPACE ("JANGAN MENYENDIRI") & UCAPAN ULANG TAHUN PENUTUP
+         PAGE 3: SAFE SPACE & UCAPAN PENUTUP (AUTO-PLAY vnkedua.mp3 + SUBTITLE)
          ========================================================================= -->
     <section class="story-page" id="storyPage3">
       <div class="story-paper-stage">
         <img src="assets/stickers/kertassurat.webp" alt="" class="story-paper-bg" aria-hidden="true">
 
-        <div class="story-paper-content">
-          <h2 class="story-heading">jangan pernah sendirian ya</h2>
+        <div class="story-paper-content" id="subtitlePage3" aria-live="polite">
+          <h2 class="story-heading" data-sub="jangan pernah sendirian ya"></h2>
 
-          <p class="story-text">
-            sayangg, satu hal yang harus selalu kamuu inget... kalau lagi capek, sedih, bingung, atau ada masalah apapun, jangan selalu menyendiri ya.
-          </p>
+          <p class="story-text" data-sub="sayangg, satu hal yang harus selalu kamuu inget... kalau lagi capek, sedih, bingung, atau ada masalah apapun, jangan selalu menyendiri ya."></p>
 
-          <p class="story-text">
-            sender aja ke akuu, apa-apa ke akuu, selalu repotin akuu juga nggak jadi masalah sama sekali. serius, akuu malah seneng kalau kamuu selalu ceritaa ke akuu.
-          </p>
+          <p class="story-text" data-sub="sender aja ke akuu, apa-apa ke akuu, selalu repotin akuu juga nggak jadi masalah sama sekali. serius, akuu malah seneng kalau kamuu selalu ceritaa ke akuu."></p>
 
-          <p class="story-text story-text-accent">
-            selamat ulang tahun sekali lagi ya sayanggg. sehat selalu, bahagia terus, dan terima kasih sudah jadi bagian paling indah di hidup akuu.
-          </p>
-
-          <!-- Voice Note Player Opsional (Template vn-page3.mp3) -->
-          <div class="vn-player" data-audio="vnAudio3">
-            <button type="button" class="vn-play-btn" aria-label="Putar Voice Note">
-              <svg class="vn-icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-              <svg class="vn-icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-              </svg>
-            </button>
-            <div class="vn-wave" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <span class="vn-label">pesan suara buat kamuu</span>
-          </div>
+          <p class="story-text story-text-accent" data-sub="selamat ulang tahun sekali lagi ya sayanggg. sehat selalu, bahagia terus, dan terima kasih sudah jadi bagian paling indah di hidup akuu."></p>
         </div>
 
         <!-- Stiker Hati "i wish you could see yourself..." -->
@@ -184,7 +140,7 @@
     </section>
 
     <!-- =========================================================================
-         PAGE 4 (FINALE): ANIMASI BUNGA ASCII BERWARNA ALA PYTHON DI KONTAINER POTRET
+         PAGE 4 (FINALE): 3D ROTATING COLORED ASCII FLOWER BLOOM (HIGH-DETAIL)
          ========================================================================= -->
     <section class="story-page" id="storyPage4">
       <div class="ascii-outer-frame">
@@ -193,15 +149,15 @@
             <span class="t-dot t-red"></span>
             <span class="t-dot t-yellow"></span>
             <span class="t-dot t-green"></span>
-            <span class="t-title">bloom_for_you.py</span>
+            <span class="t-title">bloom_3d_ascii.py</span>
           </div>
 
           <div class="ascii-canvas-wrap">
-            <canvas id="asciiFlowerCanvas" width="380" height="490"></canvas>
+            <canvas id="asciiFlowerCanvas" width="468" height="594"></canvas>
           </div>
 
           <div class="ascii-terminal-footer">
-            <span class="ascii-caption" id="asciiCaption">tetesan kecil yang tumbuh buat kamuu...</span>
+            <span class="ascii-caption" id="asciiCaption">tetesan hujan jatuh pelan...</span>
           </div>
         </div>
 

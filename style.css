@@ -1137,6 +1137,9 @@ html, body {
 
 /* ==========================================================================
    RESPONSIVITAS MOBILE & DESKTOP
+   - Android / Mobile (< 768px): 100% dipertahankan seperti semula
+   - Tablet & Desktop (>= 768px / >= 1024px): Full-width editorial scrapbook
+     khusus untuk landing page (#scrapbookApp) tanpa mengubah surprise/story
    ========================================================================== */
 @media (max-width: 400px) {
   .spotify-lyrics {
@@ -1157,6 +1160,345 @@ html, body {
     height: 120px;
     right: -20px;
     top: -24px;
+  }
+}
+
+/* Tablet & Desktop Landing Page (#scrapbookApp) */
+@media (min-width: 768px) {
+  #scrapbookApp.scrapbook-container {
+    max-width: 100%;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  /* --- SECTION 1: HERO DESKTOP --- */
+  #scrapbookApp .hero-section {
+    min-height: 660px;
+  }
+
+  #scrapbookApp .sticker-flower-tl {
+    top: 3%;
+    left: 2%;
+    width: clamp(170px, 18vw, 285px);
+  }
+
+  #scrapbookApp .sticker-newspaper-tr {
+    top: -2%;
+    right: -1%;
+    width: clamp(230px, 24vw, 390px);
+  }
+
+  #scrapbookApp .sticker-newspaper-bl {
+    bottom: -1%;
+    left: -1%;
+    width: clamp(200px, 21vw, 350px);
+  }
+
+  #scrapbookApp .sticker-flower-br {
+    bottom: 3%;
+    right: 2%;
+    width: clamp(175px, 19vw, 295px);
+  }
+
+  #scrapbookApp .envelope-wrapper {
+    width: clamp(340px, 34vw, 480px);
+    max-width: 480px;
+    margin-top: 0;
+  }
+
+  #scrapbookApp .click-hint {
+    font-size: 1.02rem;
+    margin-top: 22px;
+    letter-spacing: 0.06em;
+  }
+
+  #scrapbookApp .badge {
+    padding: 9px 20px;
+    font-size: 0.98rem;
+    gap: 6px;
+  }
+
+  #scrapbookApp .badge-heart-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  #scrapbookApp .badge-birthday {
+    top: 48%;
+    left: clamp(5%, 13vw, 23%);
+  }
+
+  #scrapbookApp .badge-group-right {
+    top: 45%;
+    right: clamp(5%, 12vw, 21%);
+  }
+
+  #scrapbookApp .text-script-cursive {
+    font-size: clamp(2.7rem, 3.6vw, 3.7rem);
+    margin-top: -8px;
+  }
+
+  /* --- DIVIDER ROBEKAN KERTAS FULL-WIDTH PROPORSIONAL --- */
+  #scrapbookApp .section-divider {
+    max-height: 68px;
+    overflow: hidden;
+    align-items: center;
+  }
+
+  #scrapbookApp .section-divider.divider-s1-s2,
+  #scrapbookApp .section-divider.divider-s2-s3 {
+    margin-top: -32px;
+    margin-bottom: -32px;
+  }
+
+  #scrapbookApp .divider-ripped-img {
+    width: 102%;
+    height: 66px;
+    object-fit: cover;
+  }
+
+  /* --- SECTION 2: MUSIC & MEMORIES DESKTOP --- */
+  #scrapbookApp .music-section {
+    background-size: 320px auto;
+    padding: 72px 32px 84px;
+  }
+
+  #scrapbookApp .music-board-wrapper {
+    width: 92%;
+    max-width: 940px;
+    min-height: 600px;
+    padding: 32px 40px;
+  }
+
+  #scrapbookApp .section-2-white-paper-bg {
+    width: 100%;
+    max-width: 940px;
+    height: 100%;
+  }
+
+  #scrapbookApp .section-2-paper-sec2 {
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 78%;
+    max-width: 700px;
+    aspect-ratio: auto;
+    height: 84%;
+  }
+
+  #scrapbookApp .music-flower-tl {
+    top: -6%;
+    left: -4%;
+    width: clamp(165px, 18vw, 225px);
+    max-width: 225px;
+  }
+
+  #scrapbookApp .music-flower-br {
+    bottom: -6%;
+    right: -4%;
+    width: clamp(175px, 19vw, 240px);
+    max-width: 240px;
+  }
+
+  #scrapbookApp .music-board-content {
+    justify-content: center;
+    gap: clamp(36px, 6vw, 92px);
+    padding: 20px 28px;
+  }
+
+  #scrapbookApp .filmstrip-wrapper {
+    flex: 0 0 clamp(220px, 26vw, 285px);
+    width: clamp(220px, 26vw, 285px);
+    max-width: 285px;
+  }
+
+  #scrapbookApp .filmstrip-ribbon-topmost {
+    width: 165px;
+    height: 165px;
+    top: -36px;
+    right: -28px;
+  }
+
+  #scrapbookApp .music-player-area {
+    flex: 0 0 clamp(290px, 34vw, 370px);
+    width: clamp(290px, 34vw, 370px);
+  }
+
+  #scrapbookApp .music-pill-badge {
+    font-size: 0.9rem;
+    padding: 7px 18px;
+    margin-bottom: 14px;
+  }
+
+  #scrapbookApp .vinyl-container {
+    width: 205px;
+    height: 205px;
+    margin-bottom: -62px;
+  }
+
+  #scrapbookApp .spotify-card-wrapper {
+    border-width: 6px;
+    border-radius: 12px;
+  }
+
+  #scrapbookApp .spotify-pushpin-large {
+    width: 96px;
+    height: 96px;
+    top: -34px;
+    right: -22px;
+  }
+
+  #scrapbookApp .spotify-card {
+    padding: 18px 18px 20px;
+    gap: 12px;
+  }
+
+  #scrapbookApp .track-thumb {
+    width: 38px;
+    height: 38px;
+  }
+
+  #scrapbookApp .track-info .track-title {
+    font-size: 0.98rem;
+  }
+
+  #scrapbookApp .track-info .track-artist {
+    font-size: 0.84rem;
+  }
+
+  #scrapbookApp .spotify-lyrics {
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  #scrapbookApp .spotify-footer {
+    font-size: 0.84rem;
+    gap: 6px;
+  }
+
+  /* --- SECTION 3: CALENDAR & LANDSCAPE VLOG POLAROID DESKTOP --- */
+  #scrapbookApp .memory-section {
+    padding: 80px 40px 92px;
+  }
+
+  #scrapbookApp .sticker-paper-sec3 {
+    width: 22%;
+    max-width: 280px;
+  }
+
+  #scrapbookApp .memory-flower-top {
+    top: 3%;
+    left: 16%;
+    width: clamp(150px, 16vw, 235px);
+  }
+
+  #scrapbookApp .memory-flower-corner {
+    bottom: 2%;
+    left: 1%;
+    width: clamp(175px, 18vw, 270px);
+  }
+
+  #scrapbookApp .memory-content-grid {
+    max-width: 1060px;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(32px, 5vw, 84px);
+  }
+
+  #scrapbookApp .calendar-wrapper {
+    width: 43%;
+    max-width: 395px;
+  }
+
+  #scrapbookApp .calendar-pushpin-large {
+    width: 92px;
+    height: 92px;
+    top: -38px;
+  }
+
+  #scrapbookApp .calendar-star-sticker {
+    width: 44px;
+  }
+
+  #scrapbookApp .calendar-month {
+    font-size: 2.45rem;
+  }
+
+  #scrapbookApp .calendar-year {
+    font-size: 0.92rem;
+  }
+
+  #scrapbookApp .calendar-grid {
+    font-size: 0.96rem;
+    gap: 4px;
+  }
+
+  #scrapbookApp .day-name {
+    font-size: 0.82rem;
+    padding-bottom: 4px;
+  }
+
+  #scrapbookApp .day-num {
+    height: 33px;
+  }
+
+  #scrapbookApp .red-circle-svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  #scrapbookApp .handwritten-note {
+    font-size: 1.32rem;
+  }
+
+  #scrapbookApp .polaroid-wrapper {
+    width: 53%;
+    max-width: 520px;
+  }
+
+  #scrapbookApp .polaroid-frame {
+    padding: 14px 14px 26px;
+    border-radius: 5px;
+  }
+
+  #scrapbookApp .play-pulse-icon {
+    font-size: 2.5rem;
+    margin-bottom: 6px;
+  }
+
+  #scrapbookApp .video-placeholder-overlay p {
+    font-size: 1.6rem;
+  }
+
+  #scrapbookApp .video-placeholder-overlay small {
+    font-size: 0.86rem;
+  }
+
+  #scrapbookApp .polaroid-caption {
+    margin-top: 14px;
+  }
+
+  #scrapbookApp .caption-script {
+    font-size: 2.4rem;
+  }
+}
+
+/* Layar Desktop Lebar (>= 1280px) */
+@media (min-width: 1280px) {
+  #scrapbookApp .badge-birthday {
+    left: clamp(14%, 19vw, 25%);
+  }
+
+  #scrapbookApp .badge-group-right {
+    right: clamp(13%, 18vw, 24%);
+  }
+
+  #scrapbookApp .music-board-wrapper {
+    max-width: 1020px;
+    min-height: 640px;
+  }
+
+  #scrapbookApp .section-2-white-paper-bg {
+    max-width: 1020px;
   }
 }
 

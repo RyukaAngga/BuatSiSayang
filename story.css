@@ -474,3 +474,140 @@
     font-size: 1.75rem;
   }
 }
+
+/* ==========================================================================
+   VERSI DESKTOP & TABLET (>= 768px) — LAYOUT MOBILE (< 768px) TETAP 100% UTUH
+   ========================================================================== */
+@media (min-width: 768px) {
+  .story-container {
+    max-width: 100%;
+    width: 100%;
+    background-size: 320px auto;
+    box-shadow: none;
+  }
+
+  .story-back-circle {
+    top: 24px;
+    left: 28px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .story-music-float {
+    bottom: 26px;
+    right: 28px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .story-page {
+    padding: 52px 32px 32px;
+  }
+
+  /* --- PAGE 1 & PAGE 3: KERTAS SURAT + SUBTITLE AUTO-VN --- */
+  .story-paper-stage {
+    max-width: min(440px, 53vh);
+  }
+
+  .story-paper-content {
+    gap: 12px;
+  }
+
+  .story-heading {
+    font-size: clamp(1.95rem, 2.6vh, 2.35rem);
+  }
+
+  .story-text {
+    font-size: clamp(0.84rem, 1.3vh, 0.98rem);
+    line-height: 1.58;
+  }
+
+  .story-heart-sticker {
+    width: 120px;
+    bottom: -28px;
+    left: -24px;
+  }
+
+  .story-nav-row {
+    max-width: min(440px, 53vh);
+    margin-top: 16px;
+  }
+
+  .text-nav-link {
+    font-size: 2rem;
+  }
+
+  .text-nav-sublink {
+    font-size: 0.9rem;
+  }
+
+  /* --- PAGE 2: KUE ULANG TAHUN + API CANVAS & ASAP 7 DETIK --- */
+  .cake-title {
+    font-size: clamp(2.4rem, 3.5vh, 3rem);
+  }
+
+  .cake-sub {
+    font-size: 0.94rem;
+    max-width: 440px;
+  }
+
+  .cake-stage {
+    max-width: min(390px, 46vh);
+    margin: -10px auto 0;
+  }
+
+  /* Posisi persentase sumbu lilin (33.5%, 19.4%) tetap terkunci akurat */
+  .candle-fx-canvas {
+    width: 260px;
+    height: 378px;
+  }
+
+  .cake-controls {
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .mic-status {
+    font-size: 0.82rem;
+  }
+
+  .cake-wish-msg {
+    font-size: 1.85rem;
+  }
+
+  /* --- PAGE 4 (FINALE): KONTAINER POTRET ASCII BUNGA 3D --- */
+  #storyPage4 {
+    padding: 56px 32px 44px;
+  }
+
+  .ascii-outer-frame {
+    max-width: min(500px, 60vh);
+  }
+
+  .ascii-terminal-bar {
+    padding: 11px 16px;
+    gap: 8px;
+  }
+
+  .t-dot {
+    width: 11px;
+    height: 11px;
+  }
+
+  .t-title {
+    font-size: 0.84rem;
+  }
+
+  .ascii-terminal-footer {
+    padding: 10px 16px;
+  }
+
+  .ascii-caption {
+    font-size: 0.84rem;
+  }
+
+  .story-nav-finale {
+    max-width: min(500px, 60vh);
+    margin-top: 16px;
+  }
+}

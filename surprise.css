@@ -1410,3 +1410,357 @@
     width: 104px;
   }
 }
+
+/* ==========================================================================
+   VERSI DESKTOP & TABLET (>= 768px) — LAYOUT MOBILE (< 768px) TETAP 100% UTUH
+   ========================================================================== */
+@media (min-width: 768px) {
+  .surprise-container {
+    max-width: 100%;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  /* Lapisan Background Dongeng */
+  .fairytale-bird {
+    width: clamp(140px, 12vw, 195px);
+    height: auto;
+  }
+
+  .fairytale-bird-right {
+    top: 20%;
+    right: clamp(6%, 10vw, 15%);
+  }
+
+  .fairytale-bird-left {
+    bottom: 16%;
+    left: clamp(6%, 10vw, 15%);
+  }
+
+  .corner-paper-tr {
+    width: clamp(160px, 14vw, 230px);
+  }
+
+  .scene-flower-tl {
+    width: clamp(150px, 14vw, 220px);
+    max-width: 220px;
+    left: -1%;
+  }
+
+  .scene-flower-br {
+    width: clamp(170px, 16vw, 250px);
+    max-width: 250px;
+    right: -1%;
+  }
+
+  .top-nav-back.top-nav-circle {
+    top: 26px;
+    left: 28px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .music-toggle-float {
+    bottom: 28px;
+    right: 28px;
+    width: 50px;
+    height: 50px;
+  }
+
+  /* --- SCENE 1: MENU PILIHAN HADIAH ("PILIH YA SAYANG") --- */
+  #sceneMenu {
+    padding: 72px 36px 48px;
+  }
+
+  .menu-header {
+    margin-bottom: 28px;
+  }
+
+  .menu-title {
+    font-size: clamp(2.8rem, 4vw, 3.6rem);
+  }
+
+  .fairytale-gifts-container {
+    max-width: 820px;
+    gap: 36px;
+  }
+
+  .gift-asset-wrap {
+    height: 185px;
+    margin-bottom: 12px;
+  }
+
+  .gift-envelope .gift-pure-img {
+    width: 175px;
+  }
+
+  .gift-photobooth .gift-pure-img {
+    width: 195px;
+  }
+
+  .gift-bouquet .gift-pure-img {
+    width: 150px;
+  }
+
+  .gift-pure-title {
+    font-size: 1.6rem;
+  }
+
+  .gift-pure-sub {
+    font-size: 0.85rem;
+    margin-top: 4px;
+  }
+
+  /* --- SCENE 2A: SURAT CINTA (MENARA JAM + OPEN ENVELOPE + PAPER) --- */
+  #sceneLetter {
+    background-size: 320px auto;
+    padding: 24px 32px;
+  }
+
+  .letter-stage {
+    max-width: 560px;
+  }
+
+  .letter-closed-btn {
+    width: 340px;
+    max-width: 360px;
+  }
+
+  .letter-open-cursive {
+    font-size: 3.1rem;
+    margin-top: 14px;
+  }
+
+  /* Skala proporsional berbasis min(460px, 54vh) agar rasio love & kertas tetap 100% presisi */
+  .open-envelope-wrapper {
+    max-width: min(460px, 54vh);
+  }
+
+  .open-envelope-top-wrap {
+    width: 92%;
+    max-width: none;
+  }
+
+  .letter-paper-overlay {
+    width: 82%;
+    max-width: none;
+  }
+
+  .letter-stamp-heart {
+    width: 44px;
+    height: 44px;
+  }
+
+  .letter-salutation {
+    font-size: clamp(1.6rem, 2.2vh, 1.9rem);
+  }
+
+  .letter-para {
+    font-size: clamp(0.76rem, 1.15vh, 0.88rem);
+    line-height: 1.5;
+  }
+
+  .letter-closing {
+    font-size: clamp(0.78rem, 1.18vh, 0.9rem);
+  }
+
+  .letter-ttd-img {
+    width: clamp(180px, 22vh, 215px);
+    margin-top: -16px;
+    margin-bottom: -26px;
+    margin-right: -28px;
+  }
+
+  .sig-name {
+    font-size: clamp(1.22rem, 1.7vh, 1.42rem);
+  }
+
+  .letter-dancing-sticker {
+    width: 98px;
+    bottom: -16px;
+    right: -18px;
+  }
+
+  .letter-next-wrap {
+    width: 82%;
+    max-width: none;
+    margin-top: 14px;
+  }
+
+  .story-text-link {
+    font-size: 1.9rem;
+  }
+
+  /* --- SCENE 2B: PHOTOBOOTH (SPLIT RED ENVELOPE + RAJUT PUTIH) --- */
+  .photobooth-left-red {
+    width: clamp(220px, 24vw, 340px);
+  }
+
+  .photobooth-flowers-stack {
+    width: 118%;
+    padding-top: 48px;
+  }
+
+  .photobooth-right-knitted {
+    padding: 48px 40px 90px;
+    background-size: 520px auto;
+    background-repeat: repeat;
+  }
+
+  .photobooth-editorial-header {
+    margin-bottom: 24px;
+  }
+
+  .pieces-title {
+    font-size: clamp(3.4rem, 4.5vw, 4.4rem);
+  }
+
+  .our-story-script {
+    font-size: clamp(3.1rem, 4vw, 4rem);
+  }
+
+  /* Presisi garis hitam photobooth_out.webp tetap 100% terjaga saat max-width dinaikkan */
+  .photobooth-printer-stage {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .photobooth-bottom-notes {
+    max-width: 460px;
+    margin-top: 4px;
+    gap: 10px;
+  }
+
+  .photobooth-note-main {
+    font-size: 1.7rem;
+  }
+
+  .photobooth-note-sub {
+    font-size: 1.55rem;
+  }
+
+  /* --- SCENE 2C: KUIS HADIAH & SELEBRASI MIKA + WA BANNER --- */
+  .paper-sec2-stage {
+    max-width: 560px;
+  }
+
+  .tag-badge {
+    font-size: 0.86rem;
+    padding: 5px 16px;
+    margin-bottom: 10px;
+  }
+
+  .tag-question {
+    font-size: 2.3rem;
+    margin-bottom: 10px;
+  }
+
+  .tag-hint {
+    font-size: 0.94rem;
+    margin-bottom: 18px;
+  }
+
+  .tag-buttons-group {
+    gap: 12px;
+    width: 88%;
+  }
+
+  .tag-btn {
+    padding: 13px 20px;
+    font-size: 1.02rem;
+  }
+
+  .sad-cat-wrap {
+    width: 125px;
+    height: 125px;
+    margin-bottom: 10px;
+  }
+
+  .wrong-title {
+    font-size: 1.95rem;
+  }
+
+  .wrong-desc {
+    font-size: 0.94rem;
+    margin-bottom: 16px;
+  }
+
+  .btn-retry-quiz {
+    padding: 11px 28px;
+    font-size: 0.98rem;
+  }
+
+  .celebration-paper-stage {
+    max-width: min(480px, 58vh);
+    margin-top: 64px;
+  }
+
+  .celebration-speech-bubble {
+    font-size: 1.02rem;
+    padding: 8px 24px;
+  }
+
+  .mika-bouquet-composite {
+    max-width: 420px;
+  }
+
+  .bouquet-giant-ribbon {
+    width: 165px;
+    bottom: -28px;
+  }
+
+  .celebration-text {
+    font-size: 2.05rem;
+  }
+
+  .wa-notification-card.wa-top-banner {
+    top: 20px;
+    max-width: 500px;
+    padding: 14px 18px;
+    border-radius: 18px;
+  }
+
+  .wa-app-badge {
+    font-size: 0.78rem;
+  }
+
+  .wa-tap-hint {
+    font-size: 0.74rem;
+  }
+
+  .wa-avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .wa-sender {
+    font-size: 0.95rem;
+  }
+
+  .wa-text {
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .fairytale-gifts-container {
+    max-width: 920px;
+    gap: 52px;
+  }
+
+  .gift-envelope .gift-pure-img {
+    width: 195px;
+  }
+
+  .gift-photobooth .gift-pure-img {
+    width: 215px;
+  }
+
+  .gift-bouquet .gift-pure-img {
+    width: 165px;
+  }
+
+  .photobooth-printer-stage {
+    max-width: 460px;
+  }
+}
